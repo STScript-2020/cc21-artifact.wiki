@@ -370,11 +370,13 @@ export default class SelectionScreen extends S5<ComponentState> {
                     placeholder='Num2'
                     onChange={(ev) => this.setState({ num2: Number(ev.target.value) })}
                     />
-                <Submit>
 
+                <Submit>
+                    {
                     // Any UI component inside the "Submit" component will inherit the
                     // event listeners in the parent, so when the user clicks on the button labelled
                     // 'Submit', the behaviour for `this.ADD` described above will be triggered.
+                    }
                     <button>Submit</button>
 
                 </Submit>
@@ -555,7 +557,6 @@ import EndScreen from './components/EndScreen';
 function App() {
     const origin = window.location.origin;
     const endpoint = origin.replace(/^http/, 'ws');
-    console.log(endpoint);
     return (
         <div>
         <h1>Adder Service</h1>
