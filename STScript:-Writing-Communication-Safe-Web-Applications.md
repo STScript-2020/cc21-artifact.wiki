@@ -511,7 +511,7 @@ export default class EndScreen extends S6 {
     render() {
         return (
             <div>
-                <h1>Closed Connection to Adder Service</h1>
+                <h2>Closed Connection to Adder Service</h2>
                 <p>Please refresh the window to connect again.</p>
             </div>
         );
@@ -545,6 +545,7 @@ explain in text subsequently.
 ```tsx
 // App.tsx
 import React from 'react';
+import './App.css';
 
 // Import the session runtime component.
 import { Client } from './Adder/Client';
@@ -558,7 +559,7 @@ function App() {
     const origin = window.location.origin;
     const endpoint = origin.replace(/^http/, 'ws');
     return (
-        <div>
+        <div className='App'>
         <h1>Adder Service</h1>
         <Client
             endpoint={endpoint}
