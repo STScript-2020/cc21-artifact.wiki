@@ -16,7 +16,7 @@ but this guide will walk through the steps
 from scratch.
 
 __Note:__ This guide will require you to write new source code files
-using a terminal editor. The DOcker image comes with `vim` and `nano`
+using a terminal editor. The Docker image comes with `vim` and `nano`
 installed. If you wish to install additional software for editing, obtain
 sudo access with the password `stscript`.
 
@@ -37,7 +37,7 @@ $ cd ~/case-studies/Adder
 ```
 
 Run the following commands to copy the `package.json` and `tsconfig.json` files from the Battleships application,
-as the dependencies would be the same.
+as the dependencies will be the same.
 
 > We need the build scripts and dependencies from `package.json`,
 > and the TypeScript project configurations from `tsconfig.json`.
@@ -51,7 +51,7 @@ $ cd /home/stscript/case-studies/Adder
 $ cp ../Battleships/package.json ../Battleships/tsconfig.json ./
 ```
 
-Run the following commands to set up the Node project
+Run the following commands to set up the Node project.
 
 ```bash
 $ cd /home/stscript/case-studies/Adder
@@ -101,7 +101,10 @@ client.
 The APIs will be generated under `/home/stscript/case-studies/Adder/client/src`.
 
 ```bash
+# Note that this is the "client" subdirectory inside Adder.
 $ cd /home/stscript/case-studies/Adder/client
+                                       ^^^^^^
+ 
 $ codegen \
     ~/protocols/Adder.scr   \ # use this Scribble file
     Adder                   \ # generate Adder protocol
@@ -140,7 +143,7 @@ import WebSocket from "ws";
 const app = express();
 
 // Serve client-side static files.
-app.use(express.static(path.join(__dirname, 'client')));
+app.use(express.static(path.join(__dirname, "client")));
 
 // Create WebSocket server.
 const server = http.createServer(app);
@@ -153,7 +156,7 @@ const wss = new WebSocket.Server({ server });
 import {
     Session,    // Holds named constructors for main EFSM states.
     Svr,        // Constructor for session runtime.
-} from './Adder/Svr';
+} from "./Adder/Svr";
 
 // This function performs the sum after a simulated 2 second delay
 const sumAfterTwoSeconds = (x: number, y: number) => new Promise<number>((resolve, reject) => {
@@ -197,17 +200,17 @@ const adderServerLogic = (sessionID: string) => {
 // ============
 
 new Svr(
-  wss,
-  (sessionID, role, reason) => {
-      // Simple cancellation handler
-      console.error(`${sessionID}: ${role} cancelled session because of ${reason}`);
-  },
-  adderServerLogic,
+    wss,
+    (sessionID, role, reason) => {
+        // Simple cancellation handler
+        console.error(`${sessionID}: ${role} cancelled session because of ${reason}`);
+    },
+    adderServerLogic,
 );
 
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT ?? 8080;
 server.listen(PORT, () => {
-  console.log(`Listening on port ${PORT}...`);
+    console.log(`Listening on port ${PORT}...`);
 });
 ```
 
@@ -530,15 +533,15 @@ top of the hierarchy is defined in
 Modify this component so that the main application renders the
 session runtime of the Adder protocol for the Client role.
 The instantiation of the session runtime requires some additional
-React components, which we label as inline code comments and
-explain in text subsequently.
+React components, which we label with footnotes in the code
+and explain later.
 
 > The session runtime itself is also a React component.
 > It is responsible for:
-> 1. keeping track of the current EFSM state;
-> 2. rendering the custom implementation of the corresponding
+> * keeping track of the current EFSM state;
+> * rendering the custom implementation of the corresponding
 > EFSM state; and
-> 3. ensuring that the IO actions made available on
+> * ensuring that the IO actions made available on
 > the DOM only corresponds to the permitted transitions in the
 > current EFSM state.
 
@@ -618,7 +621,7 @@ displayed when the session is cancelled.
 We are now in a position to test the Adder web-service.
 Run the following command to build both the server and client endpoints.
 The TypeScript Compiler is executed to check for typing violations, and upon
-success, compiles both endpoints into JavaScript code that can be executed on
+success, compiles both endpoints into JavaScript code that can be executed
 by the Node.js runtime and the browser respectively.
 
 ```bash
@@ -631,7 +634,7 @@ $ npm run build
 /* ...snip... */
 ```
 
-Run the following command to start the Adder web-service:
+Run the following command to start the Adder web-service.
 
 ```bash
 $ cd /home/stscript/case-studies/Adder
@@ -654,7 +657,7 @@ submit another `ADD` message whilst waiting for the `RES` message.
 __Congratulations, you have implemented your first communication-safe
 web application!__
 
-## 💡 Optional Extensions
+## 💡 Optional extensions
 
 We list some ideas for extending the Adder web-service with
 modern web programming practices:
